@@ -176,8 +176,6 @@ def predict_patient_outcome(
     **Predicted Outcome:** {"Death within 1 year" if prediction == 1 else "Survival beyond 1 year"}
     
     **Estimated 1-year mortality risk:** {probability:.1%}
-
-    No validated confidence interval is available for this individual estimate.
     
     **Risk Category:** {risk_color} {risk_category}
     """
