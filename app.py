@@ -153,12 +153,6 @@ def predict_patient_outcome(
     prediction = model.predict(processed_data)[0]
     probability = model.predict_proba(processed_data)[:, 1][0]
     
-    # Calculate confidence interval using calibration uncertainty
-    # This is a simplified approach - in production, use proper bootstrap
-    confidence_margin = 0.15  # Simplified confidence margin
-    ci_lower = max(0, probability - confidence_margin)
-    ci_upper = min(1, probability + confidence_margin)
-    
     # Calculate traditional scores
     meld = calculate_meld(total_bilirrubin, inr, creatinine)
     meld_na = calculate_meld_na(total_bilirrubin, inr, creatinine, sodium)
@@ -181,7 +175,9 @@ def predict_patient_outcome(
     
     **Predicted Outcome:** {"Death within 1 year" if prediction == 1 else "Survival beyond 1 year"}
     
-    **Mortality Probability:** {probability:.1%} (95% CI: {ci_lower:.1%} - {ci_upper:.1%})
+    **Estimated 1-year mortality risk:** {probability:.1%}
+
+    No validated confidence interval is available for this individual estimate.
     
     **Risk Category:** {risk_color} {risk_category}
     """
